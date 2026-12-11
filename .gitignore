@@ -1,0 +1,10 @@
+# hemligheter
+.env
+
+# vim
+*.swp
+*.swo
+
+# databasfilen skapas av våra skript, behöver inte laddas upp
+*.duckdb
+*.duckdb.wal
