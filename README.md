@@ -17,6 +17,7 @@ Myndigheten för yrkeshögskolan (MYH), så att nästa ansökan kan läggas där
 | `sql/00_ladda_data.sql` | Uppgift 0: läser in Tabell 3 till tabellen `ansokningar` |
 | `sql/01_grundlaggande_eda.sql` | Uppgift 1: grundläggande EDA (a–i) |
 | `sql/02_datadrivna_beslut.sql` | Uppgift 2: tre egna frågor med window functions, set operations och regex |
+| `presentation/the_skool_presentation.pdf` | Uppgift 5: presentationen (finns även som `.pptx`) |
 
 ## Kör analysen
 
@@ -113,5 +114,5 @@ beviljandegrad och är det tydligaste området att satsa på.
 
 ## AI-användning
 
-SQL-frågorna i uppgift 1 och 2 samt denna README är skrivna med hjälp av
-AI (Claude).
+SQL-frågorna i uppgift 1 och 2, denna README och presentationen är gjorda med
+hjälp av AI (Claude).
