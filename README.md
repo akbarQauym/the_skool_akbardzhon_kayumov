@@ -38,6 +38,14 @@ skapas av skripten.
 
 ## Uppgift 1 – grundläggande EDA
 
+Bilderna nedan visar resultatet från frågorna i SQL-skripten, körda i DuckDB
+mot Tabell 3.
+
+Fråga 1 a visar att Ekonomi, Teknik och Data/IT är de tre områden som får flest
+ansökningar:
+
+![Uppgift 1 a: antal ansökningar per utbildningsområde](images/uppgift1_a_ansokningar_per_omrade.png)
+
 **Ansökningar och beslut per utbildningsområde (topp 5 efter antal ansökningar)**
 
 | Utbildningsområde | Ansökningar | Beviljade | Avslag |
@@ -53,6 +61,8 @@ Data/IT är det område med **flest avslag**: bara 31 av 220 ansökningar (14 %)
 **Topp 5 län efter beviljade ansökningar:** Stockholm (89), Västra Götaland (89),
 Skåne (45), Jönköping (19), Östergötland (18). Rader med län = "Flera kommuner"
 räknas inte, eftersom det inte är ett län.
+
+![Uppgift 1 g: topp 5 län efter antal beviljade ansökningar](images/uppgift1_g_topp5_lan.png)
 
 **Distans eller bunden:** inom Data/IT är 24,5 % av ansökningarna distans och
 75,5 % bundna. Hälso- och sjukvård har högst andel distans bland de stora
@@ -82,6 +92,11 @@ bokstäver eller med mellanslag på slutet (t.ex. "Data Engineer" och
 | Systemhantering och programmering | 41 | 3 | 7,3 % |
 | Webbutvecklare | 32 | 0 | 0,0 % |
 
+Hela resultatet från frågan, där `rank_beviljandegrad` kommer från `RANK()` och
+den sista kolumnen från `SUM() OVER ()`:
+
+![Uppgift 2 fråga 1: beviljandegrad per inriktning med window functions](images/uppgift2_fraga1_window.png)
+
 **Slutsats för The Skool:** webbutveckling är mättat (0 av 32 beviljade), medan
 IT-säkerhet, test och infrastruktur har betydligt bättre chans.
 
@@ -98,15 +113,7 @@ konkurrenter som sannolikt söker igen nästa år.
 Utbildningsnamnen inom Data/IT klassas med `regexp_matches()` på nyckelord
 (AI, säkerhet, moln, data, test, UX, webb osv.).
 
-| Teknikinriktning | Ansökningar | Beviljade | Beviljandegrad |
-|---|---:|---:|---:|
-| Test och kvalitet | 11 | 3 | 27,3 % |
-| IT-säkerhet | 38 | 10 | 26,3 % |
-| UX och design | 10 | 2 | 20,0 % |
-| Data och analys | 25 | 4 | 16,0 % |
-| Moln, infrastruktur och drift | 27 | 4 | 14,8 % |
-| Systemutveckling, webb och spel | 60 | 6 | 10,0 % |
-| AI / maskininlärning | 31 | 1 | 3,2 % |
+![Uppgift 2 fråga 3: beviljandegrad per teknikinriktning med regex](images/uppgift2_fraga3_regex.png)
 
 **Slutsats för The Skool:** AI är populärt att söka för men beviljas nästan
 aldrig (1 av 31). IT-säkerhet kombinerar många ansökningar med hög
@@ -114,5 +121,6 @@ beviljandegrad och är det tydligaste området att satsa på.
 
 ## AI-användning
 
-SQL-frågorna i uppgift 1 och 2, denna README och presentationen är gjorda med
-hjälp av AI (Claude).
+SQL-frågorna i uppgift 1 och 2, denna README, presentationen och
+resultatbilderna i `images/` är gjorda med hjälp av AI (Claude). Bilderna är
+resultatet av frågorna renderat som bild, inte skärmdumpar från DuckDB:s terminal.
