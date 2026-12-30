@@ -54,3 +54,36 @@ WHERE "Utbildningsområde" = 'Data/IT'
   AND Beslut = 'Beviljad'
 GROUP BY utbildningsanordnare, LOWER(TRIM(Utbildningsnamn))
 ORDER BY utbildningsanordnare, antal_beviljade DESC;
+
+-- g) Topp 5 län efter antal beviljade ansökningar
+-- "Flera kommuner" är inget län utan betyder att utbildningen bedrivs på flera
+-- orter samtidigt, så de raderna tas bort här.
+SELECT
+    "Län",
+    COUNT(*) AS antal_beviljade
+FROM ansokningar
+WHERE Beslut = 'Beviljad'
+  AND "Län" <> 'Flera kommuner'
+GROUP BY "Län"
+ORDER BY antal_beviljade DESC
+LIMIT 5;
+
+-- h) Andel distans och andel bundna utbildningar inom respektive utbildningsområde
+-- AVG över ett villkor (1 = sant, 0 = falskt) ger andelen rader där villkoret gäller.
+SELECT
+    "Utbildningsområde",
+    COUNT(*) AS antal_ansokningar,
+    ROUND(100 * AVG(CASE WHEN Studieform = 'Distans' THEN 1 ELSE 0 END), 1) AS andel_distans_procent,
+    ROUND(100 * AVG(CASE WHEN Studieform = 'Bunden'  THEN 1 ELSE 0 END), 1) AS andel_bunden_procent
+FROM ansokningar
+GROUP BY "Utbildningsområde"
+ORDER BY andel_distans_procent DESC;
+
+-- i) Antal utbildningar som innehåller ordet AI
+-- \b är en ordgräns, så "AI" måste stå som ett eget ord (t.ex. "AI-utvecklare",
+-- "inriktning AI"). En vanlig ILIKE '%ai%' skulle även träffa ord som
+-- "Sustainable" och "Maintenance".
+SELECT
+    COUNT(*) AS antal_utbildningar_med_ai
+FROM ansokningar
+WHERE regexp_matches(Utbildningsnamn, '\bAI\b');
