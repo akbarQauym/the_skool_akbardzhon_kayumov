@@ -14,7 +14,7 @@ The goal is to help The Skool make data-driven decisions about which programs to
 | `sql/00_ladda_data.sql`        | Loads the Excel file into the table `ansokningar`          |
 | `sql/01_grundlaggande_eda.sql` | Task 1: basic exploratory analysis (a–i)                    |
 | `sql/02_datadrivna_beslut.sql` | Task 2: three own questions (window function, EXCEPT, regex) |
-| `presentation/`                | Slides                                                      |
+| `presentation/`                | Slides (pdf)                                                 |
 
 ## How to run
 
